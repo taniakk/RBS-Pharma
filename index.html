@@ -1,0 +1,1839 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RBS Pharma | Pharmaceutical Company in Maharashtra</title>
+    <meta name="description" content="RBS Pharma is a pharmaceutical company based in Vasai East, Maharashtra. Connect with us for pharmaceutical business enquiries.">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- AOS ANIMATION -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <!-- TAILWIND CONFIG -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#24223F',
+                        pharma: '#48A000',
+                        pharmaDark: '#347D00',
+                        accent: '#EB3336',
+                        charcoal: '#363434',
+                        soft: '#F6F7F4',
+                        muted: '#777779'
+                    },
+                    fontFamily: {
+                        sans: ['DM Sans', 'sans-serif'],
+                        heading: ['Manrope', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --indigo: #24223F;
+            --charcoal: #363434;
+            --green: #48A000;
+            --green-dark: #347D00;
+            --red: #EB3336;
+            --light: #F6F7F4;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--charcoal);
+            overflow-x: hidden;
+        }
+
+        .heading-font {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        ::selection {
+            background: var(--green);
+            color: white;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            transition: all .35s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(255,255,255,.96);
+            backdrop-filter: blur(16px);
+            box-shadow: 0 5px 30px rgba(36,34,63,.08);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color .3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--green);
+            transition: width .3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* HERO */
+
+        .hero-section {
+            background:
+                radial-gradient(circle at 80% 35%, rgba(72,160,0,.09), transparent 30%),
+                radial-gradient(circle at 5% 90%, rgba(235,51,54,.04), transparent 25%),
+                #fff;
+        }
+
+        .hero-grid {
+            background-image:
+                linear-gradient(rgba(36,34,63,.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(36,34,63,.035) 1px, transparent 1px);
+            background-size: 45px 45px;
+            mask-image: linear-gradient(to bottom, black, transparent 90%);
+        }
+
+        /* UPDATED HERO IMAGE */
+
+        .hero-image-frame {
+            position: relative;
+            width: 100%;
+            background: #F5F7F4;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 25px 65px rgba(36,34,63,.10);
+        }
+
+        .hero-main-image {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            object-position: center;
+            transition: transform .7s ease;
+        }
+
+        .hero-image-frame:hover .hero-main-image {
+            transform: scale(1.015);
+        }
+
+        .hero-frame-top,
+        .hero-frame-bottom {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .hero-frame-top {
+            top: -12px;
+            right: -12px;
+            border-top: 5px solid rgba(72,160,0,.75);
+            border-right: 5px solid rgba(72,160,0,.75);
+            border-radius: 0 18px 0 0;
+        }
+
+        .hero-frame-bottom {
+            bottom: -12px;
+            left: -12px;
+            border-bottom: 5px solid rgba(235,51,54,.75);
+            border-left: 5px solid rgba(235,51,54,.75);
+            border-radius: 0 0 0 18px;
+        }
+
+        /* COMMON ELEMENTS */
+
+        .section-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 11px;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            font-weight: 800;
+            color: var(--green-dark);
+        }
+
+        .section-kicker::before {
+            content: '';
+            width: 32px;
+            height: 2px;
+            background: var(--green);
+        }
+
+        .green-accent {
+            color: var(--green);
+        }
+
+        .red-accent {
+            color: var(--red);
+        }
+
+        .green-rule {
+            height: 4px;
+            width: 55px;
+            background: var(--green);
+        }
+
+        /* ABOUT */
+
+        .about-visual {
+            background: var(--indigo);
+            min-height: 480px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-visual::before {
+            content: '';
+            position: absolute;
+            width: 340px;
+            height: 340px;
+            border: 1px solid rgba(255,255,255,.13);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%,-50%);
+        }
+
+        .about-visual::after {
+            content: '';
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border: 1px dashed rgba(255,255,255,.2);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%,-50%);
+        }
+
+        .about-pill {
+            width: 190px;
+            height: 76px;
+            border-radius: 50px;
+            background: linear-gradient(90deg, #48A000 50%, #fff 50%);
+            transform: rotate(-38deg);
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0,0,0,.2);
+        }
+
+        .about-pill::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            height: 100%;
+            width: 1px;
+            background: rgba(36,34,63,.2);
+        }
+
+        /* APPROACH */
+
+        .approach-section {
+            background: var(--light);
+        }
+
+        .approach-item {
+            position: relative;
+            transition: .35s ease;
+            border-bottom: 1px solid #e2e4df;
+        }
+
+        .approach-item:hover {
+            padding-left: 12px;
+            border-color: var(--green);
+        }
+
+        .approach-item .approach-icon {
+            transition: .3s ease;
+        }
+
+        .approach-item:hover .approach-icon {
+            background: var(--green);
+            color: white;
+            transform: rotate(-8deg);
+        }
+
+        /* VISUAL STRIP */
+
+        .molecule-section {
+            background: var(--indigo);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .molecule-dot {
+            position: absolute;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 25px rgba(72,160,0,.5);
+        }
+
+        .molecule-line {
+            height: 1px;
+            background: rgba(255,255,255,.17);
+            transform-origin: left;
+            position: absolute;
+        }
+
+        /* QUALITY */
+
+        .quality-panel {
+            background:
+                radial-gradient(circle at 85% 20%, rgba(72,160,0,.14), transparent 30%),
+                var(--indigo);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quality-circle {
+            width: 320px;
+            height: 320px;
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: 50%;
+            position: absolute;
+            right: -80px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .quality-circle::before,
+        .quality-circle::after {
+            content: '';
+            position: absolute;
+            inset: 35px;
+            border: 1px dashed rgba(255,255,255,.18);
+            border-radius: 50%;
+        }
+
+        .quality-circle::after {
+            inset: 75px;
+            border-style: solid;
+        }
+
+        /* CONTACT */
+
+        .contact-section {
+            background: var(--light);
+        }
+
+        .contact-form {
+            background: white;
+            box-shadow: 0 20px 70px rgba(36,34,63,.07);
+        }
+
+        .form-field {
+            width: 100%;
+            border: 1px solid #e5e7e2;
+            background: #fafbf9;
+            padding: 15px 17px;
+            border-radius: 7px;
+            outline: none;
+            font-size: 14px;
+            transition: .3s ease;
+        }
+
+        .form-field:focus {
+            border-color: var(--green);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(72,160,0,.08);
+        }
+
+        .form-field::placeholder {
+            color: #a0a09f;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            background: #24223F;
+        }
+
+        .footer-link {
+            transition: .3s ease;
+        }
+
+        .footer-link:hover {
+            color: #75C642;
+            padding-left: 5px;
+        }
+
+        /* BUTTONS */
+
+        .primary-btn {
+            background: var(--green);
+            color: white;
+            transition: .3s ease;
+        }
+
+        .primary-btn:hover {
+            background: var(--green-dark);
+            transform: translateY(-2px);
+        }
+
+        .dark-btn {
+            background: var(--indigo);
+            color: white;
+            transition: .3s ease;
+        }
+
+        .dark-btn:hover {
+            background: var(--green);
+            transform: translateY(-2px);
+        }
+
+        /* WHATSAPP */
+
+        .whatsapp-btn {
+            transition: .3s ease;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+        }
+
+        
+/* RESPONSIVE MOBILE NAVBAR */
+
+.mobile-menu {
+    transform-origin: top;
+    animation: menuReveal .25s ease forwards;
+}
+
+@keyframes menuReveal {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.mobile-link {
+    padding: 5px 0;
+    transition: color .25s ease;
+}
+
+.mobile-link:hover {
+    color: var(--green);
+}
+
+@media (max-width: 1023px) {
+    .navbar {
+        background: rgba(255,255,255,.97);
+        backdrop-filter: blur(14px);
+    }
+
+    .navbar.scrolled {
+        background: rgba(255,255,255,.97);
+        box-shadow: 0 5px 25px rgba(36,34,63,.10);
+    }
+}
+
+
+        /* MOBILE */
+
+        @media(max-width: 768px) {
+
+            .hero-section {
+                padding-top: 125px;
+                padding-bottom: 75px;
+            }
+
+            .hero-image-frame {
+                border-radius: 13px;
+            }
+
+            .hero-frame-top,
+            .hero-frame-bottom {
+                width: 65px;
+                height: 65px;
+            }
+
+            .about-visual {
+                min-height: 390px;
+            }
+
+            .quality-circle {
+                right: -200px;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-white">
+
+
+<!-- ==================================================
+     PREMIUM RESPONSIVE NAVBAR
+================================================== -->
+
+<header id="navbar" class="navbar fixed top-0 left-0 w-full z-50 bg-white">
+
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 h-[82px] sm:h-[90px] flex items-center justify-between">
+
+        <!-- LOGO -->
+<a href="#home" class="shrink-0 flex items-center">
+    <img
+        src="https://ik.imagekit.io/iuiy6mihw/RBS_logo.png"
+        alt="RBS Pharma Logo"
+        class="h-[40px] sm:h-[46px] md:h-[50px] lg:h-[54px] w-auto object-contain">
+</a>
+
+        <!-- DESKTOP NAVIGATION -->
+        <nav class="hidden lg:flex items-center gap-9">
+
+            <a href="#home" class="nav-link text-sm font-bold text-pharma">Home</a>
+
+            <a href="#about" class="nav-link text-sm font-semibold text-charcoal hover:text-pharma">
+                About Us
+            </a>
+
+            <a href="#approach" class="nav-link text-sm font-semibold text-charcoal hover:text-pharma">
+                Our Approach
+            </a>
+
+            <a href="#quality" class="nav-link text-sm font-semibold text-charcoal hover:text-pharma">
+                Quality
+            </a>
+
+            <a href="#contact" class="nav-link text-sm font-semibold text-charcoal hover:text-pharma">
+                Contact
+            </a>
+
+        </nav>
+
+        <!-- DESKTOP CTA -->
+        <div class="hidden lg:block">
+            <a href="#contact"
+               class="dark-btn inline-flex items-center gap-3 px-6 py-3.5 rounded-full text-sm font-bold">
+                Business Enquiry
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+            </a>
+        </div>
+
+        <!-- MOBILE TOGGLE -->
+        <button
+            id="menuBtn"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+            class="lg:hidden w-11 h-11 rounded-full bg-soft text-navy text-lg flex items-center justify-center transition hover:bg-green-50">
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+    </div>
+
+    <!-- MOBILE MENU -->
+    <div id="mobileMenu" class="mobile-menu hidden lg:hidden bg-white border-t border-gray-100 shadow-xl">
+
+        <nav class="flex flex-col px-6 py-6 gap-5">
+
+            <a href="#home" class="mobile-link text-sm font-semibold text-charcoal">Home</a>
+
+            <a href="#about" class="mobile-link text-sm font-semibold text-charcoal">About Us</a>
+
+            <a href="#approach" class="mobile-link text-sm font-semibold text-charcoal">Our Approach</a>
+
+            <a href="#quality" class="mobile-link text-sm font-semibold text-charcoal">Quality</a>
+
+            <a href="#contact" class="mobile-link text-sm font-semibold text-charcoal">Contact</a>
+
+            <a href="#contact" class="primary-btn text-center py-3.5 rounded-full font-bold text-sm">
+                Business Enquiry
+            </a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+
+<!-- ==================================================
+     UPDATED HERO SECTION
+================================================== -->
+
+<section id="home" class="hero-section relative overflow-hidden pt-36 lg:pt-44 pb-24 lg:pb-32">
+
+    <!-- BACKGROUND DETAILS -->
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-green-100/40 blur-[120px] pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-[300px] h-[300px] rounded-full bg-red-100/30 blur-[100px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 relative z-10">
+
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+            <!-- LEFT CONTENT -->
+            <div class="lg:col-span-6 relative z-10"
+                 data-aos="fade-right"
+                 data-aos-duration="1000">
+
+                <div class="flex items-center gap-3 mb-8">
+
+                    <span class="w-10 h-[2px] bg-pharma"></span>
+
+                    <span class="text-xs font-bold uppercase tracking-[.22em] text-pharma">
+                        RBS Pharmaceutical Company
+                    </span>
+
+                </div>
+
+                <h1 class="heading-font text-[43px] sm:text-5xl lg:text-[66px] font-extrabold text-navy leading-[1.12] tracking-[-2.5px]">
+
+                    Driven By
+
+                    <span class="green-accent">Purpose.</span>
+
+                    <br>
+
+                    Built On
+
+                    <span class="relative inline-block">
+
+                        Trust.
+
+                        <span class="absolute bottom-1 left-0 w-full h-[7px] bg-accent/20 -z-10"></span>
+
+                    </span>
+
+                </h1>
+
+                <p class="text-muted text-base lg:text-lg leading-8 max-w-xl mt-7">
+
+                    RBS Pharma is a pharmaceutical company committed to professional values, responsible business practices and meaningful relationships within the pharmaceutical industry.
+
+                </p>
+
+                <!-- BUTTONS -->
+                <div class="flex flex-wrap items-center gap-4 mt-9">
+
+                    <a href="#about"
+                       class="primary-btn inline-flex items-center gap-3 px-7 py-4 rounded-full text-sm font-bold shadow-lg shadow-green-900/10 group">
+
+                        Discover RBS Pharma
+
+                        <i class="fa-solid fa-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-1"></i>
+
+                    </a>
+
+                    <a href="#contact"
+                       class="inline-flex items-center gap-2 px-4 py-4 text-sm font-bold text-navy hover:text-pharma transition">
+
+                        Let's Connect
+
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+
+                    </a>
+
+                </div>
+
+                <!-- COMPANY DETAILS -->
+                <div class="flex flex-wrap gap-8 sm:gap-12 border-t border-gray-200 mt-12 pt-7">
+
+                    <div>
+                        <p class="text-[10px] uppercase tracking-[.2em] text-gray-400 font-bold">
+                            Industry
+                        </p>
+
+                        <p class="text-sm font-bold text-navy mt-2">
+                            Pharmaceuticals
+                        </p>
+                    </div>
+
+                    <div class="w-px bg-gray-200"></div>
+
+                    <div>
+                        <p class="text-[10px] uppercase tracking-[.2em] text-gray-400 font-bold">
+                            Based In
+                        </p>
+
+                        <p class="text-sm font-bold text-navy mt-2">
+                            Maharashtra, India
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT IMAGE AREA -->
+            <div class="lg:col-span-6 relative"
+                 data-aos="fade-left"
+                 data-aos-duration="1200">
+
+                <div class="relative max-w-[570px] ml-auto">
+
+                    <!-- DECORATIVE FRAME -->
+                    <div class="hero-frame-top"></div>
+                    <div class="hero-frame-bottom"></div>
+
+                    <!-- COMPLETE IMAGE WITHOUT OVERLAYS -->
+                    <div class="hero-image-frame">
+
+                        <img
+                            src="https://ik.imagekit.io/iuiy6mihw/RBS_home.png"
+                            alt="RBS Pharma – Pharmaceutical Company"
+                            class="hero-main-image"
+                            loading="eager"
+                            fetchpriority="high">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- BOTTOM BRAND ACCENT -->
+    <div class="absolute bottom-0 left-0 w-1/3 h-[3px] bg-pharma"></div>
+    <div class="absolute bottom-0 left-1/3 w-16 h-[3px] bg-accent"></div>
+
+</section>
+
+
+<!-- ==================================================
+     BRAND VALUES STRIP
+================================================== -->
+
+<section class="bg-navy py-9 relative overflow-hidden">
+
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+        <div class="grid sm:grid-cols-3 gap-8">
+
+            <div class="flex items-center gap-5" data-aos="fade-up">
+
+                <div class="text-3xl text-pharma">
+                    <i class="fa-solid fa-flask"></i>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold text-sm">
+                        Pharmaceutical Focus
+                    </h3>
+
+                    <p class="text-white/45 text-xs mt-1">
+                        Industry-oriented approach
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="flex items-center gap-5 sm:border-l sm:border-white/10 sm:pl-9" data-aos="fade-up" data-aos-delay="100">
+
+                <div class="text-3xl text-pharma">
+                    <i class="fa-solid fa-handshake"></i>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold text-sm">
+                        Professional Relationships
+                    </h3>
+
+                    <p class="text-white/45 text-xs mt-1">
+                        Building meaningful connections
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="flex items-center gap-5 sm:border-l sm:border-white/10 sm:pl-9" data-aos="fade-up" data-aos-delay="200">
+
+                <div class="text-3xl text-accent">
+                    <i class="fa-solid fa-shield-heart"></i>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold text-sm">
+                        Responsible Approach
+                    </h3>
+
+                    <p class="text-white/45 text-xs mt-1">
+                        Quality-conscious mindset
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==================================================
+     ABOUT SECTION
+================================================== -->
+
+<section id="about" class="py-24 lg:py-32 bg-white relative overflow-hidden">
+
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+        <div class="grid lg:grid-cols-12 gap-14 lg:gap-20 items-center">
+
+            <!-- VISUAL -->
+            <div class="lg:col-span-5 relative" data-aos="fade-right">
+
+                <div class="about-visual rounded-xl flex items-center justify-center">
+
+                    <div class="relative z-10">
+
+                        <div class="about-pill"></div>
+
+                        <div class="w-5 h-5 rounded-full bg-accent absolute -top-16 -right-12"></div>
+
+                        <div class="w-3 h-3 rounded-full bg-white absolute -bottom-16 -left-10"></div>
+
+                    </div>
+
+                    <div class="absolute top-10 right-10 text-white/10 text-6xl">
+                        <i class="fa-solid fa-atom"></i>
+                    </div>
+
+                    <div class="absolute bottom-0 left-0 p-8 lg:p-10">
+
+                        <div class="w-12 h-1 bg-pharma mb-5"></div>
+
+                        <p class="text-white/50 text-[10px] tracking-[.22em] uppercase font-bold">
+                            The RBS Philosophy
+                        </p>
+
+                        <h3 class="heading-font text-2xl lg:text-3xl text-white font-bold mt-3">
+                            Built On Values.
+                            <br>
+                            Focused On Growth.
+                        </h3>
+
+                    </div>
+
+                    <div class="absolute top-7 left-7 bg-white/10 backdrop-blur-lg border border-white/20 rounded-full px-4 py-2">
+
+                        <span class="text-white text-[10px] font-bold tracking-[.15em] uppercase">
+                            RBS Pharma
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="absolute -top-4 -left-4 w-16 h-16 border-t-4 border-l-4 border-accent"></div>
+
+            </div>
+
+
+            <!-- CONTENT -->
+            <div class="lg:col-span-7" data-aos="fade-left">
+
+                <span class="section-kicker">
+                    About RBS Pharma
+                </span>
+
+                <h2 class="heading-font text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-navy leading-[1.15] tracking-tight mt-7">
+
+                    A Company With A
+
+                    <span class="green-accent">Clear Purpose.</span>
+
+                </h2>
+
+                <p class="text-gray-500 leading-8 mt-7">
+
+                    RBS Pharma is a pharmaceutical company located in Vasai East, Maharashtra, India. We aim to establish a professional presence in the pharmaceutical industry through responsible business practices and meaningful industry relationships.
+
+                </p>
+
+                <p class="text-gray-500 leading-8 mt-4">
+
+                    Our approach is guided by the importance of trust, consistency, quality consciousness and professional communication.
+
+                </p>
+
+                <!-- MISSION / VISION -->
+                <div class="grid sm:grid-cols-2 gap-8 mt-10 pt-8 border-t border-gray-200">
+
+                    <div>
+
+                        <div class="flex items-center gap-3">
+
+                            <div class="w-10 h-10 bg-green-50 text-pharma rounded-lg flex items-center justify-center">
+                                <i class="fa-solid fa-bullseye"></i>
+                            </div>
+
+                            <h3 class="text-navy font-bold text-lg">
+                                Our Mission
+                            </h3>
+
+                        </div>
+
+                        <p class="text-gray-500 text-sm leading-7 mt-4">
+                            To develop a trusted pharmaceutical business through responsible practices and professional values.
+                        </p>
+
+                    </div>
+
+                    <div>
+
+                        <div class="flex items-center gap-3">
+
+                            <div class="w-10 h-10 bg-red-50 text-accent rounded-lg flex items-center justify-center">
+                                <i class="fa-solid fa-eye"></i>
+                            </div>
+
+                            <h3 class="text-navy font-bold text-lg">
+                                Our Vision
+                            </h3>
+
+                        </div>
+
+                        <p class="text-gray-500 text-sm leading-7 mt-4">
+                            To build lasting relationships and establish a respected presence in the pharmaceutical industry.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <a href="#contact" class="inline-flex items-center gap-3 text-pharma font-bold text-sm mt-9 group">
+
+                    Connect With RBS Pharma
+
+                    <i class="fa-solid fa-arrow-right group-hover:translate-x-2 transition"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==================================================
+     APPROACH SECTION
+================================================== -->
+
+<section id="approach" class="approach-section py-24 lg:py-32 relative overflow-hidden">
+
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+        <div class="grid lg:grid-cols-12 gap-14">
+
+            <div class="lg:col-span-5" data-aos="fade-right">
+
+                <span class="section-kicker">
+                    Our Approach
+                </span>
+
+                <h2 class="heading-font text-4xl lg:text-[52px] font-extrabold text-navy leading-[1.16] mt-7">
+
+                    Principles That
+
+                    <span class="green-accent">Shape Us.</span>
+
+                </h2>
+
+                <p class="text-gray-500 leading-8 mt-7 max-w-md">
+
+                    The way we approach our business reflects the values we believe are essential for meaningful and sustainable relationships.
+
+                </p>
+
+                <div class="mt-10 flex items-center gap-4">
+
+                    <div class="w-12 h-1 bg-pharma"></div>
+                    <div class="w-5 h-1 bg-accent"></div>
+
+                </div>
+
+            </div>
+
+
+            <div class="lg:col-span-7">
+
+                <div class="approach-item py-7 flex gap-6" data-aos="fade-up">
+
+                    <span class="text-gray-300 text-sm font-bold pt-2">01</span>
+
+                    <div class="approach-icon w-12 h-12 shrink-0 bg-white rounded-xl text-pharma flex items-center justify-center text-xl shadow-sm">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+
+                    <div class="flex-1">
+
+                        <h3 class="heading-font text-xl font-bold text-navy">
+                            Quality Consciousness
+                        </h3>
+
+                        <p class="text-gray-500 text-sm leading-7 mt-3 max-w-lg">
+                            Recognising the importance of quality and responsible practices in the pharmaceutical business.
+                        </p>
+
+                    </div>
+
+                    <i class="fa-solid fa-arrow-up-right-from-square text-gray-300 mt-3"></i>
+
+                </div>
+
+
+                <div class="approach-item py-7 flex gap-6" data-aos="fade-up" data-aos-delay="100">
+
+                    <span class="text-gray-300 text-sm font-bold pt-2">02</span>
+
+                    <div class="approach-icon w-12 h-12 shrink-0 bg-white rounded-xl text-accent flex items-center justify-center text-xl shadow-sm">
+                        <i class="fa-solid fa-handshake"></i>
+                    </div>
+
+                    <div class="flex-1">
+
+                        <h3 class="heading-font text-xl font-bold text-navy">
+                            Trust & Transparency
+                        </h3>
+
+                        <p class="text-gray-500 text-sm leading-7 mt-3 max-w-lg">
+                            Valuing clear communication, honesty and long-term professional relationships.
+                        </p>
+
+                    </div>
+
+                    <i class="fa-solid fa-arrow-up-right-from-square text-gray-300 mt-3"></i>
+
+                </div>
+
+
+                <div class="approach-item py-7 flex gap-6" data-aos="fade-up" data-aos-delay="200">
+
+                    <span class="text-gray-300 text-sm font-bold pt-2">03</span>
+
+                    <div class="approach-icon w-12 h-12 shrink-0 bg-white rounded-xl text-pharma flex items-center justify-center text-xl shadow-sm">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </div>
+
+                    <div class="flex-1">
+
+                        <h3 class="heading-font text-xl font-bold text-navy">
+                            Professional Excellence
+                        </h3>
+
+                        <p class="text-gray-500 text-sm leading-7 mt-3 max-w-lg">
+                            Maintaining a professional and responsible approach in business communication and operations.
+                        </p>
+
+                    </div>
+
+                    <i class="fa-solid fa-arrow-up-right-from-square text-gray-300 mt-3"></i>
+
+                </div>
+
+
+                <div class="approach-item py-7 flex gap-6" data-aos="fade-up" data-aos-delay="300">
+
+                    <span class="text-gray-300 text-sm font-bold pt-2">04</span>
+
+                    <div class="approach-icon w-12 h-12 shrink-0 bg-white rounded-xl text-accent flex items-center justify-center text-xl shadow-sm">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+
+                    <div class="flex-1">
+
+                        <h3 class="heading-font text-xl font-bold text-navy">
+                            Continuous Development
+                        </h3>
+
+                        <p class="text-gray-500 text-sm leading-7 mt-3 max-w-lg">
+                            Looking towards opportunities for learning, improvement and sustainable business growth.
+                        </p>
+
+                    </div>
+
+                    <i class="fa-solid fa-arrow-up-right-from-square text-gray-300 mt-3"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==================================================
+     MOLECULAR VISUAL SECTION
+================================================== -->
+
+<section class="molecule-section py-20 lg:py-24">
+
+    <div class="absolute right-0 top-0 w-[450px] h-full opacity-60 pointer-events-none hidden lg:block">
+
+        <div class="molecule-dot top-[20%] left-[20%]"></div>
+        <div class="molecule-dot top-[38%] left-[65%] bg-accent"></div>
+        <div class="molecule-dot top-[70%] left-[38%]"></div>
+        <div class="molecule-dot top-[85%] left-[85%]"></div>
+        <div class="molecule-dot top-[12%] left-[88%] bg-accent"></div>
+
+        <div class="molecule-line w-56 top-[23%] left-[22%] rotate-[20deg]"></div>
+        <div class="molecule-line w-48 top-[41%] left-[38%] rotate-[50deg]"></div>
+        <div class="molecule-line w-52 top-[72%] left-[40%] rotate-[-25deg]"></div>
+
+    </div>
+
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 relative z-10">
+
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+            <div class="lg:col-span-8" data-aos="fade-right">
+
+                <span class="text-green-400 uppercase text-xs font-bold tracking-[.2em]">
+                    The RBS Philosophy
+                </span>
+
+                <h2 class="heading-font text-3xl sm:text-4xl lg:text-[50px] font-extrabold text-white leading-tight mt-6">
+
+                    Every Strong Business Begins With
+
+                    <span class="text-green-400">Strong Values.</span>
+
+                </h2>
+
+                <p class="text-white/55 leading-8 mt-6 max-w-2xl">
+
+                    Building meaningful business relationships requires commitment, consistency and a shared understanding of professional values.
+
+                </p>
+
+            </div>
+
+            <div class="lg:col-span-4 lg:text-right" data-aos="fade-left">
+
+                <a href="#contact"
+                   class="inline-flex items-center gap-4 bg-white text-navy px-7 py-4 rounded-full font-bold text-sm hover:bg-pharma hover:text-white transition">
+
+                    Start A Conversation
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="absolute bottom-0 left-0 w-32 h-1 bg-accent"></div>
+
+</section>
+
+
+<!-- ==================================================
+     QUALITY SECTION
+================================================== -->
+
+<section id="quality" class="py-24 lg:py-28 bg-white">
+
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+        <div class="quality-panel rounded-2xl px-8 py-16 lg:px-16 lg:py-20 relative overflow-hidden" data-aos="fade-up">
+
+            <div class="quality-circle"></div>
+
+            <div class="relative z-10 max-w-3xl">
+
+                <span class="inline-flex items-center gap-3 text-green-400 text-xs font-bold uppercase tracking-[.2em]">
+
+                    <span class="w-8 h-[2px] bg-pharma"></span>
+
+                    Quality Commitment
+
+                </span>
+
+                <h2 class="heading-font text-4xl sm:text-5xl lg:text-[58px] font-extrabold text-white leading-[1.15] mt-8">
+
+                    Quality Is A
+
+                    <span class="text-green-400">Responsibility.</span>
+
+                </h2>
+
+                <p class="text-white/65 leading-8 text-base lg:text-lg mt-7 max-w-2xl">
+
+                    We recognise the importance of quality consciousness, attention to detail and responsible business practices within the pharmaceutical industry.
+
+                </p>
+
+                <div class="flex flex-wrap gap-4 mt-10">
+
+                    <a href="#contact"
+                       class="primary-btn inline-flex items-center gap-3 px-7 py-4 rounded-full font-bold text-sm">
+
+                        Contact Our Company
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="absolute bottom-0 right-0 w-28 h-2 bg-accent"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==================================================
+     CONTACT CTA
+================================================== -->
+
+<section class="py-16 bg-soft">
+
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+
+            <div data-aos="fade-right">
+
+                <span class="section-kicker">
+                    Let's Work Together
+                </span>
+
+                <h2 class="heading-font text-3xl sm:text-4xl lg:text-5xl font-extrabold text-navy mt-5 leading-tight">
+
+                    Let's Build A
+
+                    <span class="green-accent">Connection.</span>
+
+                </h2>
+
+                <p class="text-gray-500 mt-4 leading-7">
+                    Connect with RBS Pharma for professional and business enquiries.
+                </p>
+
+            </div>
+
+            <div data-aos="fade-left">
+
+                <a href="#contact" class="dark-btn inline-flex items-center gap-4 px-8 py-5 rounded-full font-bold text-sm">
+
+                    Get In Touch
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==================================================
+     CONTACT SECTION
+================================================== -->
+
+<section id="contact" class="contact-section py-24 lg:py-28">
+
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-16">
+
+            <!-- LEFT INFORMATION -->
+            <div class="lg:col-span-5" data-aos="fade-right">
+
+                <span class="section-kicker">
+                    Contact RBS Pharma
+                </span>
+
+                <h2 class="heading-font text-4xl lg:text-[50px] font-extrabold text-navy leading-[1.15] mt-7">
+
+                    We Would Love To
+
+                    <span class="green-accent">Hear From You.</span>
+
+                </h2>
+
+                <p class="text-gray-500 leading-8 mt-6">
+
+                    Whether you have a business enquiry or wish to connect with us, our contact details are available below.
+
+                </p>
+
+
+                <!-- PHONE -->
+                <a href="tel:+919372295338" class="flex items-center gap-5 mt-10 group">
+
+                    <div class="w-12 h-12 bg-white rounded-xl shadow-sm text-pharma flex items-center justify-center text-lg group-hover:bg-pharma group-hover:text-white transition">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+
+                    <div>
+                        <p class="text-xs text-gray-400 font-bold uppercase tracking-widest">
+                            Phone Number
+                        </p>
+
+                        <p class="text-navy font-bold mt-1 group-hover:text-pharma transition">
+                            +91 93722 95338
+                        </p>
+                    </div>
+
+                </a>
+
+
+                <!-- EMAIL -->
+                <a href="mailto:rbspharmaceutical@gmail.com" class="flex items-center gap-5 mt-7 group">
+
+                    <div class="w-12 h-12 bg-white rounded-xl shadow-sm text-accent flex items-center justify-center text-lg group-hover:bg-accent group-hover:text-white transition">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+
+                    <div>
+                        <p class="text-xs text-gray-400 font-bold uppercase tracking-widest">
+                            Email Address
+                        </p>
+
+                        <p class="text-navy font-bold mt-1 text-sm sm:text-base break-all group-hover:text-pharma transition">
+                            rbspharmaceutical@gmail.com
+                        </p>
+                    </div>
+
+                </a>
+
+
+                <!-- ADDRESS -->
+                <div class="flex items-start gap-5 mt-7">
+
+                    <div class="w-12 h-12 shrink-0 bg-white rounded-xl shadow-sm text-pharma flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+
+                    <div>
+
+                        <p class="text-xs text-gray-400 font-bold uppercase tracking-widest">
+                            Office Address
+                        </p>
+
+                        <p class="text-navy font-semibold leading-7 mt-2">
+                            Gala No. 103, First Floor,<br>
+                            Bulubell Imperial Building,<br>
+                            Chinchpada, Vasai East,<br>
+                            Palghar, Maharashtra – 401208.
+                        </p>
+
+                        <a href="https://www.google.com/maps/search/?api=1&query=Bulubell+Imperial+Building+Chinchpada+Vasai+East+Palghar+Maharashtra+401208"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 text-pharma font-bold text-xs mt-4">
+
+                            Get Directions
+
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="flex gap-2 mt-12">
+                    <div class="w-14 h-1 bg-pharma"></div>
+                    <div class="w-7 h-1 bg-accent"></div>
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT FORM -->
+            <div class="lg:col-span-7" data-aos="fade-left">
+
+                <div class="contact-form rounded-2xl p-7 sm:p-10 lg:p-12">
+
+                    <div class="mb-9">
+
+                        <span class="text-pharma text-xs font-extrabold uppercase tracking-[.2em]">
+                            Business Enquiry
+                        </span>
+
+                        <h3 class="heading-font text-2xl sm:text-3xl font-extrabold text-navy mt-4">
+                            Send Us A Message
+                        </h3>
+
+                        <p class="text-gray-400 text-sm mt-3">
+                            Please share your details and enquiry below.
+                        </p>
+
+                    </div>
+
+
+                    <form id="contactForm" class="space-y-5">
+
+                        <div class="grid sm:grid-cols-2 gap-5">
+
+                            <div>
+
+                                <label class="block text-sm font-bold text-navy mb-2">
+                                    Full Name *
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="name"
+                                    required
+                                    placeholder="Your full name"
+                                    class="form-field">
+
+                            </div>
+
+
+                            <div>
+
+                                <label class="block text-sm font-bold text-navy mb-2">
+                                    Phone Number *
+                                </label>
+
+                                <input
+                                    type="tel"
+                                    name="phone"
+                                    required
+                                    pattern="[0-9+\-\s]{10,15}"
+                                    placeholder="Your phone number"
+                                    class="form-field">
+
+                            </div>
+
+                        </div>
+
+
+                        <div>
+
+                            <label class="block text-sm font-bold text-navy mb-2">
+                                Email Address *
+                            </label>
+
+                            <input
+                                type="email"
+                                name="email"
+                                required
+                                placeholder="Your email address"
+                                class="form-field">
+
+                        </div>
+
+
+                        <div>
+
+                            <label class="block text-sm font-bold text-navy mb-2">
+                                Enquiry Type
+                            </label>
+
+                            <select name="subject" class="form-field">
+
+                                <option value="General Business Enquiry">General Business Enquiry</option>
+                                <option value="Product Enquiry">Product Enquiry</option>
+                                <option value="Business Partnership">Business Partnership</option>
+                                <option value="Other Enquiry">Other Enquiry</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div>
+
+                            <label class="block text-sm font-bold text-navy mb-2">
+                                Message *
+                            </label>
+
+                            <textarea
+                                name="message"
+                                rows="4"
+                                required
+                                placeholder="Tell us about your enquiry..."
+                                class="form-field resize-none"></textarea>
+
+                        </div>
+
+
+                        <button type="submit"
+                                class="primary-btn w-full py-4 rounded-lg font-bold text-sm flex items-center justify-center gap-3">
+
+                            Submit Enquiry
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+                        <p class="text-center text-xs text-gray-400">
+                            Your message will be prepared in WhatsApp for submission.
+                        </p>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==================================================
+     FOOTER
+================================================== -->
+
+<footer class="footer text-white pt-16 pb-8 relative overflow-hidden">
+
+    <div class="absolute -top-36 -right-28 w-96 h-96 rounded-full border border-white/[.06] pointer-events-none"></div>
+
+    <div class="absolute -top-20 -right-12 w-72 h-72 rounded-full border border-pharma/20 pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 relative z-10">
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-12 pb-14">
+
+            <!-- BRAND -->
+            <div class="lg:col-span-5" data-aos="fade-up">
+
+                <a href="#home" class="inline-flex bg-white p-3 rounded-lg">
+
+                    <img
+                        src="https://ik.imagekit.io/iuiy6mihw/RBS_logo.png"
+                        alt="RBS Pharma Logo"
+                        class="h-[75px] w-auto object-contain">
+
+                </a>
+
+                <p class="text-white/55 text-sm leading-8 max-w-sm mt-7">
+
+                    RBS Pharma is a pharmaceutical company committed to a professional approach, meaningful business relationships and responsible business practices.
+
+                </p>
+
+                <div class="flex gap-2 mt-7">
+                    <span class="w-12 h-1 bg-pharma"></span>
+                    <span class="w-6 h-1 bg-accent"></span>
+                </div>
+
+            </div>
+
+
+            <!-- QUICK LINKS -->
+            <div class="lg:col-span-3" data-aos="fade-up" data-aos-delay="100">
+
+                <h3 class="text-white font-bold text-lg mb-7">
+                    Quick Links
+                </h3>
+
+                <ul class="space-y-4 text-sm text-white/55">
+
+                    <li><a href="#home" class="footer-link inline-block">Home</a></li>
+                    <li><a href="#about" class="footer-link inline-block">About Us</a></li>
+                    <li><a href="#approach" class="footer-link inline-block">Our Approach</a></li>
+                    <li><a href="#quality" class="footer-link inline-block">Quality</a></li>
+                    <li><a href="#contact" class="footer-link inline-block">Contact Us</a></li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- CONTACT -->
+            <div class="lg:col-span-4" data-aos="fade-up" data-aos-delay="200">
+
+                <h3 class="text-white font-bold text-lg mb-7">
+                    Contact Information
+                </h3>
+
+                <div class="space-y-5 text-sm text-white/55">
+
+                    <a href="tel:+919372295338" class="flex gap-4 hover:text-white transition">
+                        <i class="fa-solid fa-phone text-green-400 mt-1"></i>
+                        +91 93722 95338
+                    </a>
+
+                    <a href="mailto:rbspharmaceutical@gmail.com" class="flex gap-4 hover:text-white transition break-all">
+                        <i class="fa-solid fa-envelope text-green-400 mt-1"></i>
+                        rbspharmaceutical@gmail.com
+                    </a>
+
+                    <div class="flex gap-4 leading-7">
+                        <i class="fa-solid fa-location-dot text-green-400 mt-1"></i>
+
+                        <span>
+                            Gala No. 103, First Floor, Bulubell Imperial Building, Chinchpada, Vasai East, Palghar, Maharashtra – 401208.
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- BOTTOM -->
+        <div class="border-t border-white/10 pt-7 flex flex-col sm:flex-row items-center justify-between gap-5">
+
+            <p class="text-xs text-white/40 text-center">
+                © <span id="year"></span> RBS Pharma. All Rights Reserved.
+            </p>
+
+            <a href="#home" class="text-xs font-semibold text-white/50 hover:text-green-400 flex items-center gap-2 transition">
+
+                Back To Top
+
+                <i class="fa-solid fa-arrow-up"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- ==================================================
+     FLOATING WHATSAPP
+================================================== -->
+
+<a href="https://wa.me/919372295338?text=Hello%20RBS%20Pharma%2C%20I%20would%20like%20to%20make%20a%20business%20enquiry."
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Contact RBS Pharma on WhatsApp"
+   class="whatsapp-btn fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-[#25D366] text-white shadow-xl flex items-center justify-center text-3xl">
+
+    <i class="fa-brands fa-whatsapp"></i>
+
+</a>
+
+
+<!-- ==================================================
+     JAVASCRIPT
+================================================== -->
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+
+    // INITIALIZE AOS
+    AOS.init({
+        duration: 850,
+        easing: 'ease-out-cubic',
+        once: true,
+        offset: 70,
+        disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    });
+
+
+
+
+
+    // FOOTER YEAR
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+
+    // WHATSAPP CONTACT FORM
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+
+        e.preventDefault();
+
+        const form = this;
+
+        if (!form.reportValidity()) return;
+
+        const name = form.querySelector('[name="name"]').value.trim();
+        const phone = form.querySelector('[name="phone"]').value.trim();
+        const email = form.querySelector('[name="email"]').value.trim();
+        const subject = form.querySelector('[name="subject"]').value;
+        const message = form.querySelector('[name="message"]').value.trim();
+
+        const whatsappMessage =
+            `Hello RBS Pharma,\n\n` +
+            `I would like to make a business enquiry.\n\n` +
+            `Name: ${name}\n` +
+            `Phone: ${phone}\n` +
+            `Email: ${email}\n` +
+            `Enquiry Type: ${subject}\n` +
+            `Message: ${message}`;
+
+        const whatsappURL =
+            `https://wa.me/919372295338?text=${encodeURIComponent(whatsappMessage)}`;
+
+        const newWindow = window.open(whatsappURL, '_blank');
+
+        if (!newWindow) {
+            window.location.href = whatsappURL;
+        }
+
+    });
+
+</script>
+
+<script>
+
+// NAVBAR SCROLL EFFECT
+const navbar = document.getElementById('navbar');
+
+function handleNavbar() {
+    if (window.scrollY > 35) {
+        navbar.classList.add('scrolled');
+    } else {
+        navbar.classList.remove('scrolled');
+    }
+}
+
+window.addEventListener('scroll', handleNavbar, { passive: true });
+handleNavbar();
+
+
+// MOBILE MENU
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+
+function openMenu() {
+    mobileMenu.classList.remove('hidden');
+
+    menuBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+    menuBtn.setAttribute('aria-expanded', 'true');
+    menuBtn.setAttribute('aria-label', 'Close navigation menu');
+}
+
+function closeMenu() {
+    mobileMenu.classList.add('hidden');
+
+    menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.setAttribute('aria-label', 'Open navigation menu');
+}
+
+
+// TOGGLE MENU
+menuBtn.addEventListener('click', () => {
+    const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+
+    if (isOpen) {
+        closeMenu();
+    } else {
+        openMenu();
+    }
+});
+
+
+// CLOSE MENU AFTER CLICKING A LINK
+document.querySelectorAll('.mobile-link, #mobileMenu a[href="#contact"]').forEach(link => {
+    link.addEventListener('click', closeMenu);
+});
+
+
+// AUTOMATICALLY CLOSE MENU WHEN SCROLLING
+let lastScrollPosition = window.scrollY;
+
+window.addEventListener('scroll', () => {
+    const currentScrollPosition = window.scrollY;
+
+    if (
+        currentScrollPosition > lastScrollPosition &&
+        currentScrollPosition > 50
+    ) {
+        closeMenu();
+    }
+
+    lastScrollPosition = currentScrollPosition;
+
+}, { passive: true });
+
+
+// CLOSE MENU WHEN CLICKING OUTSIDE
+document.addEventListener('click', (event) => {
+    if (
+        !mobileMenu.classList.contains('hidden') &&
+        !navbar.contains(event.target)
+    ) {
+        closeMenu();
+    }
+});
+
+
+// CLOSE MENU WHEN SWITCHING TO DESKTOP
+window.addEventListener('resize', () => {
+    if (window.innerWidth >= 1024) {
+        closeMenu();
+    }
+});
+
+</script>
+
+</body>
+</html>
